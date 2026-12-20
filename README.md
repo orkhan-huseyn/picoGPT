@@ -29,6 +29,13 @@ A quick breakdown of each of the files:
 * `gpt2_pico.py` is the same as `gpt2.py`, but in even fewer lines of code. Why? Because why not 😎👍.
 
 #### Dependencies
+With [uv](https://docs.astral.sh/uv/) (recommended):
+```bash
+uv sync
+```
+This installs Python 3.10 if needed (pinned in `.python-version`; TensorFlow 2.11 does not support newer versions), creates `.venv`, and installs the locked dependencies from `uv.lock`.
+
+Or with pip:
 ```bash
 pip install -r requirements.txt
 ```
@@ -36,8 +43,9 @@ Tested on `Python 3.9.10`.
 
 #### Usage
 ```bash
-python gpt2.py "Alan Turing theorized that computers would one day become"
+uv run gpt2.py "Alan Turing theorized that computers would one day become"
 ```
+(Without uv, activate your environment and use `python` in place of `uv run`.)
 
 Which generates
 
@@ -50,7 +58,7 @@ The computer is a machine that can perform complex calculations, and it can perf
 You can also control the number of tokens to generate, the model size (one of `["124M", "355M", "774M", "1558M"]`), and the directory to save the models:
 
 ```bash
-python gpt2.py \
+uv run gpt2.py \
     "Alan Turing theorized that computers would one day become" \
     --n_tokens_to_generate 40 \
     --model_size "124M" \
